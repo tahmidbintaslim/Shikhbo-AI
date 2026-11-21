@@ -18,6 +18,9 @@ const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 
 const PER_MINUTE = 20; // per address
 const PER_DAY = 5000; // whole site, keeps the free model quota for everyone
 const MAX_QUERY = 500;
+// Unrelated questions ("pizza recipe") score 0.40-0.48; real ones, Bangla included, 0.50+.
+// shortcut: one fixed cut-off for both languages, revisit with more eval questions.
+const MIN_SCORE = 0.45;
 
 const COLLECTIONS: Record<string, string> = {
   bukhari: "Sahih al-Bukhari",
@@ -159,16 +162,17 @@ Deno.serve(async (req) => {
     let ids;
     try {
       const [q] = await embed([query]);
-      ids = await sql`select id, kind, similarity from peace.search(${vec(q)}::extensions.vector, ${query}, ${kinds}::text[], ${limit})`;
+      ids = (await sql`select id, kind, similarity from peace.search(${vec(q)}::extensions.vector, ${query}, ${kinds}::text[], ${limit})`)
+        .filter((m: { similarity: number }) => m.similarity >= MIN_SCORE);
     } catch (err) {
       // The free model quota can run out for the day: fall back to shared-word
       // search so the API keeps answering (worse for Bangla questions).
       console.warn("[peace-api] embedding unavailable, word search only:", err instanceof Error ? err.message : err);
       ids = await sql`
         select p.id, p.kind, 0::float as similarity
-        from peace.passages p, shikhbo.any_words(${query}) q
-        where p.kind = any(${kinds}::text[]) and to_tsvector('simple', p.search_text) @@ q
-        order by ts_rank_cd(to_tsvector('simple', p.search_text), q, 2) desc limit ${limit}`;
+        from peace.passages p, peace.words(${query}) q
+        where p.kind = any(${kinds}::text[]) and to_tsvector('english', p.search_text) @@ q
+        order by ts_rank_cd(to_tsvector('english', p.search_text), q, 2) desc limit ${limit}`;
     }
     return json({ matches: await details(ids), notice: NOTICE });
   } catch (error) {

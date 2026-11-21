@@ -13,7 +13,7 @@
     { "q": "How do we greet a friend in English?", "grade": 1, "medium": "english", "book": "English" }
   ],
   "peace": [
-    { "q": "How do I stay patient when I am sick?", "kinds": ["quran"], "any": ["2:153", "2:155", "2:156", "2:45", "3:200", "39:10", "94:5", "94:6"] },
+    { "q": "How do I stay patient when I am sick?", "kinds": ["quran"], "any": ["2:153", "2:155", "2:156", "2:45", "3:200", "39:10", "94:5", "94:6", "11:11", "42:43"] },
     { "q": "মায়ের সাথে কেমন ব্যবহার করা উচিত?", "kinds": ["quran"], "any": ["17:23", "17:24", "31:14", "46:15", "29:8"] },
     { "q": "Allah forgives all sins, do not despair", "kinds": ["quran"], "any": ["39:53"] },
     { "q": "নামাজ কায়েম করো এবং যাকাত দাও", "kinds": ["quran"], "any": ["2:43", "2:110", "2:83", "24:56", "22:78", "4:77", "58:13", "73:20", "98:5", "9:71", "5:55"] },
