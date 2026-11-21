@@ -7,3 +7,7 @@ verify_jwt = false
 # peace-api is a public, rate-limited search; it has no Supabase JWT to check.
 [functions.peace-api]
 verify_jwt = false
+
+# textbook-ingest checks the engine secret (x-engine-secret) itself.
+[functions.textbook-ingest]
+verify_jwt = false
