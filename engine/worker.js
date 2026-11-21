@@ -3,10 +3,15 @@
 // stored anywhere. Callers send `Authorization: Bearer <ENGINE_SECRET>`.
 //   POST /embed { texts: string[] }                       -> { model, vectors: number[][] }  (bge-m3, 1024 dims, multilingual)
 //   POST /chat  { system, messages, max_tokens? }          -> { model, text }  (Mistral Small 3.1 24B)
+//   POST /ocr   { image: base64 PNG/JPEG, model? }         -> { model, text }  (page transcription for ingest)
 const EMBED_MODEL = "@cf/baai/bge-m3";
 // Mistral Small costs about 9 neurons an answer; Llama 3.3 70B cost about 143,
 // which spent the 10,000-neuron free day in about 70 answers.
 const CHAT_MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+const OCR_MODELS = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"];
+const OCR_PROMPT =
+  "Transcribe all the text on this textbook page exactly as printed, in its original script (Bangla or English). " +
+  "Keep the reading order and line breaks. Do not translate, explain or add anything. Output only the text.";
 const MAX_TEXTS = 100;
 const MAX_CHARS = 8000;
 
@@ -57,6 +62,21 @@ export default {
           max_tokens: maxTokens,
         });
         return json({ model: CHAT_MODEL, text: String(r.response ?? r.choices?.[0]?.message?.content ?? "") });
+      }
+      if (path === "/ocr") {
+        if (typeof body.image !== "string" || body.image.length < 100 || body.image.length > 4_000_000) {
+          return json({ error: "image must be base64, under 3 MB" }, 400);
+        }
+        const model = OCR_MODELS.includes(body.model) ? body.model : OCR_MODELS[0];
+        const mime = body.image.startsWith("/9j/") ? "image/jpeg" : "image/png";
+        const r = await env.AI.run(model, {
+          messages: [{ role: "user", content: [
+            { type: "text", text: OCR_PROMPT },
+            { type: "image_url", image_url: { url: `data:${mime};base64,${body.image}` } },
+          ] }],
+          max_tokens: 2048,
+        });
+        return json({ model, text: String(r.response ?? r.choices?.[0]?.message?.content ?? "") });
       }
       return json({ error: "unknown path" }, 404);
     } catch (err) {
