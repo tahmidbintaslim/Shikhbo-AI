@@ -1,11 +1,9 @@
-// Replaces the text of existing textbook pages with a better reading (the
-// engine's /ocr) and re-embeds it with bge-m3. Used by the OCR re-ingest run.
+// Adds or replaces textbook pages (read with a vision model) and embeds them
+// with bge-m3. Used by the textbook OCR run for Classes 1-5.
 //
-//   POST { "pages": [{ "id": string, "text": string }] }  (1-20 pages)
+//   POST { "pages": [{ "id", "grade": 1-5, "medium": "bengali"|"english", "source", "text" }] }  (1-20 pages)
 //     header x-engine-secret: the bangla-ai-engine secret
-//     -> { updated: n, missing: string[] }
-//
-// Only rows that already exist are changed, so this can never add a book.
+//     -> { saved: n }
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";
 
@@ -35,31 +33,34 @@ Deno.serve(async (req) => {
       return json({ error: "invalid JSON" }, 400);
     }
     const pages = body.pages;
-    if (!Array.isArray(pages) || pages.length < 1 || pages.length > 20 ||
-        !pages.every((p) => typeof p?.id === "string" && p.id.length <= 200 &&
-          typeof p?.text === "string" && p.text.length > 0 && p.text.length <= 20_000)) {
-      return json({ error: "pages must be 1-20 { id, text } with text up to 20,000 characters" }, 400);
+    const ok = (p: Record<string, unknown>) =>
+      typeof p?.id === "string" && p.id.length <= 300 &&
+      Number.isInteger(p.grade) && (p.grade as number) >= 1 && (p.grade as number) <= 5 &&
+      (p.medium === "bengali" || p.medium === "english") &&
+      typeof p.source === "string" && p.source.length <= 300 &&
+      typeof p.text === "string" && p.text.length > 0 && p.text.length <= 20_000;
+    if (!Array.isArray(pages) || pages.length < 1 || pages.length > 20 || !pages.every(ok)) {
+      return json({ error: "pages must be 1-20 { id, grade 1-5, medium, source, text up to 20,000 characters }" }, 400);
     }
+    type Page = { id: string; grade: number; medium: string; source: string; text: string };
 
-    const ids = pages.map((p: { id: string }) => p.id);
-    const found = new Set((await sql`select id from shikhbo.textbook_pages where id = any(${ids})`).map((r: { id: string }) => r.id));
-    const keep = pages.filter((p: { id: string }) => found.has(p.id));
-    if (keep.length) {
-      const res = await fetch(`${engine.url}/embed`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${engine.secret}`, "content-type": "application/json" },
-        body: JSON.stringify({ texts: keep.map((p: { text: string }) => p.text.slice(0, 8000)) }),
-      });
-      if (!res.ok) return json({ error: `engine ${res.status}` }, 503);
-      const vectors: number[][] = (await res.json()).vectors;
-      await sql`
-        update shikhbo.textbook_pages t set text = v.text, embedding_m3 = v.e::extensions.vector
-        from (select unnest(${keep.map((p: { id: string }) => p.id)}::text[]) as id,
-                     unnest(${keep.map((p: { text: string }) => p.text)}::text[]) as text,
-                     unnest(${vectors.map((v) => `[${v.join(",")}]`)}::text[]) as e) v
-        where t.id = v.id`;
-    }
-    return json({ updated: keep.length, missing: ids.filter((id: string) => !found.has(id)) });
+    const res = await fetch(`${engine.url}/embed`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${engine.secret}`, "content-type": "application/json" },
+      body: JSON.stringify({ texts: pages.map((p: Page) => p.text.slice(0, 8000)) }),
+    });
+    if (!res.ok) return json({ error: `engine ${res.status}` }, 503);
+    const vectors: number[][] = (await res.json()).vectors;
+    await sql`
+      insert into shikhbo.textbook_pages (id, grade, medium, source, text, embedding_m3)
+      select id, grade, medium, source, text, e::extensions.vector
+      from unnest(${pages.map((p: Page) => p.id)}::text[], ${pages.map((p: Page) => p.grade)}::int[],
+                  ${pages.map((p: Page) => p.medium)}::text[], ${pages.map((p: Page) => p.source)}::text[],
+                  ${pages.map((p: Page) => p.text)}::text[], ${vectors.map((v) => `[${v.join(",")}]`)}::text[])
+        as v(id, grade, medium, source, text, e)
+      on conflict (id) do update set grade = excluded.grade, medium = excluded.medium,
+        source = excluded.source, text = excluded.text, embedding_m3 = excluded.embedding_m3`;
+    return json({ saved: pages.length });
   } catch (error) {
     console.error("[textbook-ingest]", error instanceof Error ? error.message : error);
     return json({ error: "ingest failed" }, 503);
