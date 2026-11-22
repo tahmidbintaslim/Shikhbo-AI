@@ -1,0 +1,474 @@
+{
+  "checked": "2026-11-22",
+  "listings": {
+    "1": "https://nctb.gov.bd/pages/static-pages/695b9adec4774958d7b708cd",
+    "2": "https://nctb.gov.bd/pages/static-pages/695b9935c4774958d7b70508",
+    "3": "https://nctb.gov.bd/pages/static-pages/695b9980c4774958d7b70591",
+    "4": "https://nctb.gov.bd/pages/static-pages/695b99ccc4774958d7b70680",
+    "5": "https://nctb.gov.bd/pages/static-pages/695b9a68c4774958d7b707a5"
+  },
+  "books": [
+    {
+      "class": 1,
+      "medium": "bengali",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/j2OipTMp0QihpIR/download",
+      "mirror": "https://drive.google.com/file/d/1hf-W5GVlAy3cHstFlozNBuE2oz7u9YXy/view?usp=drive_link"
+    },
+    {
+      "class": 1,
+      "medium": "english",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/j2OipTMp0QihpIR/download",
+      "mirror": "https://drive.google.com/file/d/1hf-W5GVlAy3cHstFlozNBuE2oz7u9YXy/view?usp=drive_link"
+    },
+    {
+      "class": 1,
+      "medium": "bengali",
+      "title": "English for Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/CW6nYiJRMJE8trb/download",
+      "mirror": "https://drive.google.com/file/d/1UX9fbOBUKrf3mMh6E0I-Gw2emoQV-XWy/view?usp=drive_link"
+    },
+    {
+      "class": 1,
+      "medium": "english",
+      "title": "English for Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/CW6nYiJRMJE8trb/download",
+      "mirror": "https://drive.google.com/file/d/1UX9fbOBUKrf3mMh6E0I-Gw2emoQV-XWy/view?usp=drive_link"
+    },
+    {
+      "class": 1,
+      "medium": "bengali",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/UhraLRRxdBynh1U/download",
+      "mirror": "https://drive.google.com/file/d/1V5eBwsQYrG-6qajVZUwwetml5Oezl10r/view?usp=drive_link"
+    },
+    {
+      "class": 1,
+      "medium": "english",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/lp11ImNTfh7T9Xh/download",
+      "mirror": "https://drive.google.com/file/d/1D8QeLW7SZ2d7oPJM3TmQei9_bOEet2i5/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "bengali",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/hQkbdKeleEWmqQ5/download",
+      "mirror": "https://drive.google.com/file/d/1XKPmmrgK1vVSjybgbzu_RZMCOVXqFHH3/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "english",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/hQkbdKeleEWmqQ5/download",
+      "mirror": "https://drive.google.com/file/d/1XKPmmrgK1vVSjybgbzu_RZMCOVXqFHH3/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "bengali",
+      "title": "English for Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/Qg7pzPPvzl1AnPS/download",
+      "mirror": "https://drive.google.com/file/d/1timM9_-X87oqE-C5yCsV5kYf2JKydzEK/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "english",
+      "title": "English for Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/Qg7pzPPvzl1AnPS/download",
+      "mirror": "https://drive.google.com/file/d/1timM9_-X87oqE-C5yCsV5kYf2JKydzEK/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "bengali",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/VeBQB1ZuzSZPRBJ/download",
+      "mirror": "https://drive.google.com/file/d/1QY1URkKhpoAqVTuPRaLHgBJZ7_3lGpyq/view?usp=drive_link"
+    },
+    {
+      "class": 2,
+      "medium": "english",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/Kw56TUvE7YsvdcL/download",
+      "mirror": "https://drive.google.com/file/d/1yofkAU1FjyoYcx2nZGEqhlnH4xbE9YHJ/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/09v2RIHbjCIHV8g/download",
+      "mirror": "https://drive.google.com/file/d/1Je1KylPoJBiYt-lW5qqaH8BszIk0VJVz/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/09v2RIHbjCIHV8g/download",
+      "mirror": "https://drive.google.com/file/d/1Je1KylPoJBiYt-lW5qqaH8BszIk0VJVz/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/uBJQBKhwhLdCGSp/download",
+      "mirror": "https://drive.google.com/file/d/1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/uBJQBKhwhLdCGSp/download",
+      "mirror": "https://drive.google.com/file/d/1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/c97udcl4dlxev8s/download",
+      "mirror": "https://drive.google.com/file/d/1sd7ebdMkuU6Wv0BUgccqYV4UxpwUmTyC/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/fZkF0x9uyNGcGmg/download",
+      "mirror": "https://drive.google.com/file/d/115wNAy7MFdjmux9UvW7YzCwTYe8-tF-n/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/7eXICQ394KDIGr9/download",
+      "mirror": "https://drive.google.com/file/d/1jn-X5lOgECnoypp29eYtYAw_DHZ9qhm6/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/hsFCqLJvlJYoTou/download",
+      "mirror": "https://drive.google.com/file/d/1Z_dMhkriUM96PjEHDbuWoZ6J6wHmzXFk/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/mjAT4z4uvNEVIlV/download",
+      "mirror": "https://drive.google.com/file/d/15XHREkEQf7PioxmaVo7fW-EWLRKYrDEw/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/nNQPqJmobrS2HXX/download",
+      "mirror": "https://drive.google.com/file/d/1WWn8zYXo56hGUYzl20_TJokOgr05ltig/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/PBXZ0gAlYL9JBGN/download",
+      "mirror": "https://drive.google.com/file/d/1KSegBPjHNygGuJJE77byNjBAv-HNvz9y/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/wjuY0V2AJWu0qWn/download",
+      "mirror": "https://drive.google.com/file/d/1_guOxSH27DQo8TWnoe5d0oeoF69jROfT/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/1IZRkMQBIhWbJ9o/download",
+      "mirror": "https://drive.google.com/file/d/1MnUeQUpgNz83fslF3lCT-ttuWaPkrRs0/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/2srvY69AxKDas4i/download",
+      "mirror": "https://drive.google.com/file/d/1xSpVBi0VNZEqb1N1prIjqC945StT8Jvm/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/KU1IupjxdIIVIYf/download",
+      "mirror": "https://drive.google.com/file/d/1hStfhnRzkyVi-LIJ65Z2XNn-Ul-2wfC2/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/qiP7ZgeOIPpLkJc/download",
+      "mirror": "https://drive.google.com/file/d/1hPTTEmTG2XqcwYNAkEOq6PG13ulQC6in/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "bengali",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/s5iZa5K3QvSzMl4/download",
+      "mirror": "https://drive.google.com/file/d/1g5celNzNGe0pLzfT28PWxCIEg1pmOg_Y/view?usp=drive_link"
+    },
+    {
+      "class": 3,
+      "medium": "english",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/UVqZlG7K4BaRVrK/download",
+      "mirror": "https://drive.google.com/file/d/1FoJO18h0TmwupjFBoLjAJlJW1gwYdoRn/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/MBny2ZiG5TBOtdc/download",
+      "mirror": "https://drive.google.com/file/d/1X5GZzzBUU7bPZU6k9cdY3FyPf7wkZgOI/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/MBny2ZiG5TBOtdc/download",
+      "mirror": "https://drive.google.com/file/d/1X5GZzzBUU7bPZU6k9cdY3FyPf7wkZgOI/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/5UGmR1vSkxM0dU0/download",
+      "mirror": "https://drive.google.com/file/d/1uDrBEoEo2DNbVnTIrMTTqr4pTsaGml-4/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/5UGmR1vSkxM0dU0/download",
+      "mirror": "https://drive.google.com/file/d/1uDrBEoEo2DNbVnTIrMTTqr4pTsaGml-4/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/UNNwYpHO9KeZiCU/download",
+      "mirror": "https://drive.google.com/file/d/1xF9mIw5rJce8_5D-lC6kepBms-ZwLxp6/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/TzwHt2gGa8i7Tuc/download",
+      "mirror": "https://drive.google.com/file/d/1ACMCZw6qi8cC-K8n7Q7Na7jiFEKHzmiY/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/DzEKA84BZVNmPLN/download",
+      "mirror": "https://drive.google.com/file/d/1c4IxTVZLnNXnI1t2aCWSKWuHCxT988NL/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/3pQob61MhopSRMM/download",
+      "mirror": "https://drive.google.com/file/d/1ZZW1CKVkRWykvMTDeaVa5BP_PXbbOoHf/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/I9DhBWDI8i1dKFR/download",
+      "mirror": "https://drive.google.com/file/d/1WwAgcX-CxgYEZv9kmjDDW5M-qzSJFxa3/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/w58QzVKoKqkDhpw/download",
+      "mirror": "https://drive.google.com/file/d/1vy3VXo5sKbdgsnsXBcJKIm3vOi0XpR5w/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/6ehJfVfdQPEmG9f/download",
+      "mirror": "https://drive.google.com/file/d/1sZupwNI7-P5rWtUlA0CYy28TxmHJXpZ2/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/qu3c488U3P7ivmo/download",
+      "mirror": "https://drive.google.com/file/d/1xmARvGHyEiEr7GQtnyrVqhXVDfb_Y7mc/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/pE3KtFcEF3j44R6/download",
+      "mirror": "https://drive.google.com/file/d/1YWpeZDJccxTUQ2li1w-VgWOVIrH_xYVo/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/3RImCnSjJiLNLtW/download",
+      "mirror": "https://drive.google.com/file/d/1L_SsS_xzhGjTHedEJyB1oQCWXJrMkwS7/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/BMuIqLxjEG7xsTO/download",
+      "mirror": "https://drive.google.com/file/d/1JxBSAPEYJ2sS3KqSQLB6MJo7wR3mNjQw/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/lMF0lBowIv1Y0vU/download",
+      "mirror": "https://drive.google.com/file/d/1rhuwqA0wqOkyyxj6OwV8qlyR6OHg848I/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "bengali",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/1XN0FnFF1FJw8dT/download",
+      "mirror": "https://drive.google.com/file/d/1TSukmeDPLFBuuQEf8GsEe77d4h7tVNrQ/view?usp=drive_link"
+    },
+    {
+      "class": 4,
+      "medium": "english",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/PKKIfkfqbD5ig4v/download",
+      "mirror": "https://drive.google.com/file/d/1xAk2RlKFAsk9BBfqDBzqJhA8c3GxMCFn/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/faKgRD9CEwmZwkf/download",
+      "mirror": "https://drive.google.com/file/d/1tl5r94UF_9NeFC9poSv5Fdv3pTF_Qr_g/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "আমার বাংলা বই",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/faKgRD9CEwmZwkf/download",
+      "mirror": "https://drive.google.com/file/d/1tl5r94UF_9NeFC9poSv5Fdv3pTF_Qr_g/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/rOVIdpFOa2DA8AT/download",
+      "mirror": "https://drive.google.com/file/d/1zMTa3Xo26hByw7UJdAubIJlMg-jEZLMX/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "English For Today",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/rOVIdpFOa2DA8AT/download",
+      "mirror": "https://drive.google.com/file/d/1zMTa3Xo26hByw7UJdAubIJlMg-jEZLMX/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/gSLw96ZI64NHREV/download",
+      "mirror": "https://drive.google.com/file/d/1H4X4rFWz2gnNHBdPfBUcBw-E0tuHpLLR/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "প্রাথমিক গণিত",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/0mLSp4ncEeeqmZA/download",
+      "mirror": "https://drive.google.com/file/d/1HjEGQQLJdkehaeSol_0P83KhhelWlWZm/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/5tWe5mERWEwObNe/download",
+      "mirror": "https://drive.google.com/file/d/14ejrQyTTMfy5JDPDcnPOcekBAn1b9Kdf/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "প্রাথমিক বিজ্ঞান",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/RUpR7HhSuggOoCC/download",
+      "mirror": "https://drive.google.com/file/d/1uxtq4cD70VUTyQxkcnOBvBYj2WpzX3sh/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/11OTb3vX4sca3VD/download",
+      "mirror": "https://drive.google.com/file/d/1GHzZDKLvGcS6M-13XtcPZu2nOsnfkVwN/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "বাংলাদেশ ও বিশ্বপরিচয়",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/X3Qrwjr1u8dYEkL/download",
+      "mirror": "https://drive.google.com/file/d/1SEHFKa4Kb_cue9o1cWQ_SVbYTrC-2Vma/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/jQh2NI1LlT7qx6P/download",
+      "mirror": "https://drive.google.com/file/d/1SS08MLyximWuSMTPOph_NflIIMFR2OkV/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "ইসলাম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/yq7DbA4pDyWHiLo/download",
+      "mirror": "https://drive.google.com/file/d/1mCvL6jWupWQAWIMzEWAkrVYjP8e50UGj/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/31bcVJSRlWOwY5B/download",
+      "mirror": "https://drive.google.com/file/d/1FjsZYJPhB4PeUyu_BXqubCBKSAdlp4Lp/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "হিন্দুধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/Gycjk0Dh9xqXdGl/download",
+      "mirror": "https://drive.google.com/file/d/1Y74qy6zbzCzNMWhKxyfUbflPTvX7DOI-/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/dcuQdDpLLvxXKHS/download",
+      "mirror": "https://drive.google.com/file/d/1RypAhZAcSGOz88-2zhAMHVzbueMPbaiC/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "বৌদ্ধধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/GCUcbCWdOpfAzVn/download",
+      "mirror": "https://drive.google.com/file/d/1qsASAatkPTl0sRfKMhUTBmI71n6HcLhU/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "bengali",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/Rvs9jcgOZoZLWUY/download",
+      "mirror": "https://drive.google.com/file/d/1JZQ7ZkTHdfG9WdRKtT06E3BQrLOKg42a/view?usp=drive_link"
+    },
+    {
+      "class": 5,
+      "medium": "english",
+      "title": "খ্রিষ্টধর্ম শিক্ষা",
+      "url": "https://drive.egovcloud.gov.bd/index.php/s/LiE3ohdx5nGLaVK/download",
+      "mirror": "https://drive.google.com/file/d/1NAv4_y4ymUfQDLurRBDrmPSXEixOWavX/view?usp=drive_link"
+    }
+  ]
+}

@@ -34,7 +34,11 @@ export function formatContext(matches: Array<Partial<TextbookMatch>>): string {
     .join("\n\n");
 }
 
-const BANGLA_SUBJECTS: Record<string, string> = { math: "গণিত", bangla: "বাংলা", english: "ইংরেজি" };
+// Keyed by the first word of the subject in "Class 3 Global Studies, page 4".
+const BANGLA_SUBJECTS: Record<string, string> = {
+  math: "গণিত", bangla: "বাংলা", english: "ইংরেজি", science: "বিজ্ঞান", global: "বাংলাদেশ ও বিশ্বপরিচয়",
+  islam: "ইসলাম শিক্ষা", hindu: "হিন্দুধর্ম শিক্ষা", buddhist: "বৌদ্ধধর্ম শিক্ষা", christian: "খ্রিষ্টধর্ম শিক্ষা",
+};
 
 /** "Class 1 Math, page 12" -> "শ্রেণি ১ গণিত, পৃষ্ঠা ১২". Unknown shapes are returned as they are. */
 function banglaLabel(label: string): string {
