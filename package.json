@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "description": "Prototype homework tutor for Bangladeshi students that answers from NCTB textbook pages, built with Next.js, Supabase pgvector and hosted LLMs",
+  "description": "Homework tutor for Bangladeshi Class 1-5 children that answers from NCTB textbooks, built with Next.js, Supabase and a free Cloudflare Workers AI engine",
+  "homepage": "https://shikhbo-ai.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahmidbintaslim/Shikhbo-AI.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
