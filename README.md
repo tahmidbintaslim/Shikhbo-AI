@@ -107,13 +107,13 @@ Set these in `.env.local` for local work, or in your host's settings. `.env.exam
 
 | Name | Needed for | Notes |
 | --- | --- | --- |
-| `GROQ_API_KEY` | Chat, first provider | Set at least one of the three chat keys |
-| `OPENROUTER_API_KEY` | Chat, second provider | |
-| `HF_API_KEY` | Chat, third provider | |
+| `ENGINE_URL`, `ENGINE_SECRET` | Chat, first provider, free | The `bangla-ai-engine` Cloudflare Worker (`engine/README.md`). Set at least one chat provider: the engine, a key below, or the gateway |
+| `GROQ_API_KEY` | Chat, second provider | |
+| `OPENROUTER_API_KEY` | Chat, third provider | |
+| `HF_API_KEY` | Chat, fourth provider | |
 | `OPENROUTER_MODEL` | Optional | Default `google/gemma-4-31b-it:free` |
 | `HF_CHAT_MODEL` | Optional | Default `google/gemma-4-26B-A4B-it` |
 | `GROQ_MODEL` | Optional | Default `openai/gpt-oss-120b` |
-| `ENGINE_URL`, `ENGINE_SECRET` | Chat, first and free | The `bangla-ai-engine` Cloudflare Worker (`engine/README.md`) |
 | `AI_GATEWAY_API_KEY` | Chat, last resort | Vercel AI Gateway, billed per token. Not needed on Vercel: a deployment there signs in with its own token, so the tutor answers with no chat key set |
 | `GATEWAY_MODEL` | Optional | Default `google/gemini-2.5-flash` |
 | `GATEWAY_DAILY_LIMIT` | Optional | Paid gateway answers per day, default `2000`. Needs the store |

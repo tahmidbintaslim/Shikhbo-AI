@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useChat, type CentreChat, type Locale } from "@/hooks/useChat";
 
 type ChatContextValue = ReturnType<typeof useChat> & {
@@ -27,6 +27,11 @@ export function ChatProvider({
 }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const chat = useChat(locale, centre);
+  // The page is served as Bangla; after the switch to English, screen
+  // readers and translation tools should read it as English.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   return (
     <ChatContext.Provider value={{ ...chat, locale, setLocale, centreName: centre?.name }}>
       {children}

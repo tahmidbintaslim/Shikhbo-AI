@@ -171,6 +171,15 @@ export default function ChatInterface() {
           aria-label={t.inputLabel}
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            // With a keyboard, Enter sends and Shift+Enter starts a new line.
+            // Phones keep Enter as a new line, and a Bangla input method that
+            // is still composing a letter keeps its Enter.
+            if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.keyCode === 229) return;
+            if (!window.matchMedia("(pointer: fine)").matches) return;
+            e.preventDefault();
+            if (!loading) formRef.current?.requestSubmit();
+          }}
           placeholder={t.placeholder}
           maxLength={MAX_USER_CHARS}
           rows={1}

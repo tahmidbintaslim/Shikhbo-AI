@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { errorText } from "../src/lib/chat-errors";
+import { errorText, withoutFailedTurns } from "../src/lib/chat-errors";
 import { configStatus, createOptional, isRestUrl, readServiceConfig } from "../src/lib/config";
 import { allowGatewayAnswer, createRateLimiter } from "../src/lib/rate-limit";
 
@@ -128,6 +128,18 @@ describe("chat error text", () => {
         expect(errorText(strings, 503, "providers_unavailable")).toBe("try later");
         expect(errorText(strings, 500, "internal_error")).toBe("generic");
         expect(errorText(strings, 502, undefined)).toBe("generic");
+    });
+
+    test("a failed answer and the question it failed on are not sent as history", () => {
+        const turns = [
+            { role: "user", content: "2 + 3?" },
+            { role: "assistant", content: "5" },
+            { role: "user", content: "4 + 4?" },
+            { role: "assistant", content: "try later", failed: true },
+            { role: "user", content: "4 + 4?" },
+        ];
+        expect(withoutFailedTurns(turns).map((t) => t.content)).toEqual(["2 + 3?", "5", "4 + 4?"]);
+        expect(withoutFailedTurns([{ role: "user", content: "hi" }])).toHaveLength(1);
     });
 
     test("gateway budget uses one shared daily counter and fails closed", async () => {
