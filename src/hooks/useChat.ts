@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Message } from "@/types";
 import { generateId } from "@/lib/utils";
-import { errorText } from "@/lib/chat-errors";
+import { errorText, withoutFailedTurns } from "@/lib/chat-errors";
 import { MAX_ASSISTANT_CHARS, recentTurns, type Language } from "@/lib/teach-limits";
 
 export type Locale = "en" | "bn";
@@ -76,6 +76,10 @@ export function useChat(locale: Locale, centre?: CentreChat) {
         }
     }, [messages]);
 
+    // After a failed send the question goes back in the box, so the student
+    // can send it again without retyping, unless they have started a new one.
+    const restoreQuestion = (question: string) => setInput((current) => (current.trim() ? current : question));
+
     const sendMessage = async () => {
         if (!input.trim()) return;
         const userMessage: Message = {
@@ -92,7 +96,9 @@ export function useChat(locale: Locale, centre?: CentreChat) {
             // MAX_HISTORY of them, starting at a user turn; send just that,
             // without ids or timestamps.
             const history = recentTurns(
-                [...messages, userMessage].filter((m) => m.role === "user" || m.role === "assistant"),
+                withoutFailedTurns(
+                    [...messages, userMessage].filter((m) => m.role === "user" || m.role === "assistant"),
+                ),
             ).map(({ role, content }) => ({
                 role,
                 content: role === "assistant" ? content.slice(0, MAX_ASSISTANT_CHARS) : content,
@@ -115,22 +121,27 @@ export function useChat(locale: Locale, centre?: CentreChat) {
             const fallback = wrongCode
                 ? translations[locale].wrongCode
                 : errorText(translations[locale], res.status, data.code);
+            const answered = res.ok && typeof data.result === "string" && data.result !== "";
             const assistantMessage: Message = {
                 id: generateId(),
-                content: (res.ok && typeof data.result === "string" && data.result) || fallback,
+                content: answered ? data.result : fallback,
                 role: "assistant",
                 timestamp: new Date(),
-                ...(res.ok && typeof data.source === "string" ? { source: data.source } : {}),
+                ...(answered && typeof data.source === "string" ? { source: data.source } : {}),
+                ...(answered ? {} : { failed: true }),
             };
             setMessages((prev) => [...prev, assistantMessage]);
+            if (!answered) restoreQuestion(userMessage.content);
         } catch (err) {
             const errorMessage: Message = {
                 id: generateId(),
                 content: translations[locale].fetchError,
                 role: "assistant",
                 timestamp: new Date(),
+                failed: true,
             };
             setMessages((prev) => [...prev, errorMessage]);
+            restoreQuestion(userMessage.content);
         } finally {
             setLoading(false);
         }
