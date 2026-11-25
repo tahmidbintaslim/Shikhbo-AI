@@ -112,3 +112,57 @@ test("an answer shows the source it came from", async ({ page }) => {
   await expect(page.getByText("উত্তর: ৭")).toBeVisible();
   await expect(page.getByText("শ্রেণি ১ গণিত, পৃষ্ঠা ১২")).toBeVisible();
 });
+
+test("Enter sends the question and Shift+Enter starts a new line", async ({ page }) => {
+  await page.route("**/api/teach", (route) => route.fulfill({ json: { result: "**উত্তর: ৭**" } }));
+  await page.goto("/");
+  const box = page.getByLabel("প্রশ্ন লেখার ঘর");
+  await box.fill("৩ আর ৪");
+  await box.press("Shift+Enter");
+  await box.pressSequentially("যোগ করলে কত হয়?");
+  await expect(box).toHaveValue("৩ আর ৪\nযোগ করলে কত হয়?");
+  await box.press("Enter");
+  await expect(page.getByText("উত্তর: ৭")).toBeVisible();
+  await expect(box).toHaveValue("");
+});
+
+test("a failed answer puts the question back and is not sent as history", async ({ page }) => {
+  const bodies: { messages: { role: string; content: string }[] }[] = [];
+  let fail = true;
+  await page.route("**/api/teach", (route) => {
+    bodies.push(route.request().postDataJSON());
+    return fail
+      ? route.fulfill({ status: 503, json: { code: "providers_unavailable" } })
+      : route.fulfill({ json: { result: "**উত্তর: ৭**" } });
+  });
+  await page.goto("/");
+  const box = page.getByLabel("প্রশ্ন লেখার ঘর");
+  await box.fill("৩ আর ৪ যোগ করলে কত হয়?");
+  await page.getByRole("button", { name: "প্রশ্ন পাঠাও" }).click();
+  await expect(page.getByText("এআই সেবা থেকে উত্তর আসেনি")).toBeVisible();
+  await expect(box).toHaveValue("৩ আর ৪ যোগ করলে কত হয়?");
+
+  fail = false;
+  await page.getByRole("button", { name: "প্রশ্ন পাঠাও" }).click();
+  await expect(page.getByText("উত্তর: ৭")).toBeVisible();
+  expect(bodies[1]?.messages).toEqual([{ role: "user", content: "৩ আর ৪ যোগ করলে কত হয়?" }]);
+});
+
+test("the page language follows the language switch", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "bn");
+  await page.getByRole("button", { name: /Switch to English/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("the chat box says so when it cannot be downloaded", async ({ page }) => {
+  // Fail only the script chunk that holds the chat box.
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    const res = await route.fetch();
+    if ((await res.text()).includes("প্রশ্ন লেখার ঘর")) return route.abort();
+    return route.fulfill({ response: res });
+  });
+  await page.goto("/");
+  await expect(page.getByRole("alert").filter({ hasText: "প্রশ্নের ঘরটি খোলা যায়নি" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "আবার চেষ্টা করো" })).toBeVisible();
+});
