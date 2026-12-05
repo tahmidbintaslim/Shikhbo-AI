@@ -30,9 +30,9 @@ Shikhbo explains a homework question step by step, from the child's own NCTB tex
 
 ## Capabilities and Constraints
 
-- Built: chat tutor with class and language pickers; textbook lookup for four Class 1 books; per-centre tutor at `/c/<slug>`; owner dashboard at `/c/<slug>/dashboard` with 7-day counts, most-asked notes, unanswered questions and text notes upload.
+- Built: chat tutor with class and language pickers; textbook lookup for Class 1 (Class 2 is being loaded; all NCTB 2026 Class 1 to 5 books are listed in `books/primary-2026.json`); per-centre tutor at `/c/<slug>`; owner dashboard at `/c/<slug>/dashboard` with 7-day counts, most-asked notes, unanswered questions and text notes upload.
 - Not built: photo questions, hints before answers, the parent's weekly view, accounts, payment, PDF upload. Do not show these as available.
-- Classes 2 to 12 and several subjects are "coming soon" and cannot be picked.
+- Only the classes in `INDEXED_GRADES` (`src/lib/teach-limits.ts`) can be picked; the rest show "coming soon".
 - The tutor never uses emoji and speaks like a calm teacher.
 - Stack: Next.js 16, React 19, Tailwind CSS 4, HeroUI. Bangla UI strings are the default.
 
@@ -43,7 +43,7 @@ Shikhbo explains a homework question step by step, from the child's own NCTB tex
 
 ## Evidence on Hand
 
-- No testimonials, user counts, prices or press. The current landing page has a Testimonials component; nothing in it may be presented as real.
+- No testimonials, user counts, prices or press. Do not invent any.
 - The live site is https://shikhbo-ai.vercel.app.
 
 ## Product Principles

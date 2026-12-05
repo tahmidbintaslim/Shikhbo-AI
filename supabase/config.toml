@@ -11,3 +11,7 @@ verify_jwt = false
 # textbook-ingest checks the engine secret (x-engine-secret) itself.
 [functions.textbook-ingest]
 verify_jwt = false
+
+# quran-import checks the engine secret (x-engine-secret) itself.
+[functions.quran-import]
+verify_jwt = false
