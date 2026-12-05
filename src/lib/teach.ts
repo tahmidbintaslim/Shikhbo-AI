@@ -95,6 +95,23 @@ export function getCacheKey(input: string, grade: number | string, language: Lan
   return `v${PROMPT_VERSION}:${grade}:${language}:${digest}`;
 }
 
+/**
+ * Only a standalone question is independent of another student's chat.
+ * Use a separate namespace so older entries written from histories cannot
+ * be read even when the new request is a single turn.
+ */
+export function getSingleTurnCacheKey(
+  messages: readonly ChatTurn[],
+  grade: number | string,
+  language: Language,
+): string | null {
+  const [message] = messages;
+  if (messages.length !== 1 || message?.role !== "user" || !message.content.trim()) {
+    return null;
+  }
+  return `single-turn:${getCacheKey(message.content, grade, language)}`;
+}
+
 /** Rate-limit key: the client IP, hashed so raw addresses are not stored. */
 export function hashKey(value: string): string {
   return createHash("sha256").update(value).digest("hex").slice(0, 32);
