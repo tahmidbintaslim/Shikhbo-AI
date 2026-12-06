@@ -119,7 +119,8 @@ export function chunkNotes(text: string, max: number = NOTE_CHUNK_CHARS): string
 export const PilotRequestSchema = z.object({
   name: z.string().trim().min(1).max(80),
   centre: z.string().trim().min(1).max(120),
-  phone: z.string().trim().regex(/^\+?[0-9 -]{7,20}$/),
+  phone: z.string().trim().max(20).regex(/^\+?[0-9 -]+$/)
+    .refine((phone) => phone.replace(/\D/g, "").length >= 7, "Phone must contain at least 7 digits"),
   city: z.string().trim().max(80).optional(),
   students: z.string().trim().max(20).optional(),
   website: z.string().max(0).optional(),
