@@ -6,6 +6,7 @@ import {
     errorSummary,
     getCacheKey,
     getClientIp,
+    getSingleTurnCacheKey,
     parseTeachRequest,
     sanitizeInput,
     stripThinkBlocks,
@@ -126,6 +127,34 @@ describe("helpers", () => {
         const bn = getCacheKey("What is a noun?", 1, "bengali");
         expect(en).not.toBe(bn);
         expect(en).not.toContain("noun");
+    });
+
+    test("standalone answers still share a key but never read the legacy namespace", () => {
+        const question = { role: "user", content: "What is a noun?" } as const;
+        const key = getSingleTurnCacheKey([question], 1, "english");
+        expect(key).not.toBeNull();
+        expect(key).toBe(getSingleTurnCacheKey([question], 1, "english"));
+        expect(key).not.toBe(getCacheKey(question.content, 1, "english"));
+        expect(key).not.toBe(getSingleTurnCacheKey([question], 1, "bengali"));
+    });
+
+    test("the same follow-up in distinct histories cannot reuse a shared answer", () => {
+        const followup = { role: "user", content: "Tell me more about it." } as const;
+        const maths = [
+            { role: "user", content: "What is a triangle?" },
+            { role: "assistant", content: "A shape with three sides." },
+            followup,
+        ] as const;
+        const science = [
+            { role: "user", content: "What is a magnet?" },
+            { role: "assistant", content: "An object that attracts some metals." },
+            followup,
+        ] as const;
+
+        expect(getSingleTurnCacheKey([followup], 1, "english")).not.toBeNull();
+        expect(getSingleTurnCacheKey(maths, 1, "english")).toBeNull();
+        expect(getSingleTurnCacheKey(science, 1, "english")).toBeNull();
+        expect(getSingleTurnCacheKey([{ role: "assistant", content: "Not a question" }], 1, "english")).toBeNull();
     });
 
     test("getClientIp uses the first X-Forwarded-For hop", () => {

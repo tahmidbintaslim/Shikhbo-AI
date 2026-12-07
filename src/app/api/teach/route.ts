@@ -14,8 +14,8 @@ import { StoreError, createStore, type TextbookMatch } from "@/lib/store";
 import {
   buildSystemPrompt,
   errorSummary,
-  getCacheKey,
   getClientIp,
+  getSingleTurnCacheKey,
   hashKey,
   parseTeachRequest,
   stripEmoji,
@@ -290,10 +290,12 @@ export async function POST(req: Request) {
         const { messages, grade, language } = parsed.data;
         const question = messages[messages.length - 1]?.content ?? "";
 
-        const cacheKey = getCacheKey(question, grade, language);
-        const cachedResponse = await getCachedResponse(cacheKey);
-        if (cachedResponse) {
-            return NextResponse.json(fromCache(cachedResponse));
+        const cacheKey = getSingleTurnCacheKey(messages, grade, language);
+        if (cacheKey !== null) {
+            const cachedResponse = await getCachedResponse(cacheKey);
+            if (cachedResponse) {
+                return NextResponse.json(fromCache(cachedResponse));
+            }
         }
 
         // ---------------------------------------------------------
@@ -318,7 +320,9 @@ export async function POST(req: Request) {
 
         const source = citedSource(result, matches, language);
         const answer = { result, ...(source ? { source } : {}) };
-        await setCachedResponse(cacheKey, JSON.stringify(answer));
+        if (cacheKey !== null) {
+            await setCachedResponse(cacheKey, JSON.stringify(answer));
+        }
         return NextResponse.json(answer);
     } catch (error) {
         console.error(`[teach] request failed: ${errorSummary(error)}`);
