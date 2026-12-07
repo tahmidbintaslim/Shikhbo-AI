@@ -3,7 +3,7 @@
 // never writes an answer or a ruling.
 //
 //   POST { "query": string, "kinds"?: ("quran"|"hadith")[], "limit"?: 1-10 }
-//     -> { matches: Match[], notice: string }
+//     -> { matches: Match[], notice: string, sources: {quran, hadith} }
 //   POST { "op": "reindex", "limit"?: 1-500 } with header x-engine-secret
 //     -> { embedded: n, remaining: n }   (fills missing embeddings)
 //
@@ -37,6 +37,15 @@ const COLLECTIONS: Record<string, string> = {
 
 const NOTICE =
   "These are stored texts found by meaning, not a ruling. Hadith grades are shown only when the source gives one. For a ruling, ask a scholar.";
+// Credit every response carries, so each app showing these texts can name them.
+const SOURCES = {
+  quran: {
+    english: "Saheeh International",
+    bengali: "Muhiuddin Khan",
+    from: "Tanzil (https://tanzil.net/trans/), for non-commercial use",
+  },
+  hadith: { from: "hadith-api by Fawaz Ahmed (https://github.com/fawazahmed0/hadith-api), public domain" },
+};
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -166,15 +175,22 @@ Deno.serve(async (req) => {
         .filter((m: { similarity: number }) => m.similarity >= MIN_SCORE);
     } catch (err) {
       // The free model quota can run out for the day: fall back to shared-word
-      // search so the API keeps answering (worse for Bangla questions).
+      // search so the API keeps answering.
       console.warn("[peace-api] embedding unavailable, word search only:", err instanceof Error ? err.message : err);
-      ids = await sql`
-        select p.id, p.kind, 0::float as similarity
-        from peace.passages p, peace.words(${query}) q
-        where p.kind = any(${kinds}::text[]) and to_tsvector('english', p.search_text) @@ q
-        order by ts_rank_cd(to_tsvector('english', p.search_text), q, 2) desc limit ${limit}`;
+      ids = /[\u0980-\u09FF]/.test(query)
+        // A Bangla question searches the Bangla translations (peace.bn_words adds prefixes and synonyms).
+        ? await sql`
+          select p.id, p.kind, 0::float as similarity
+          from peace.passages p, peace.bn_words(${query}) q
+          where p.kind = any(${kinds}::text[]) and to_tsvector('simple', coalesce(p.search_bn, '')) @@ q
+          order by ts_rank(to_tsvector('simple', coalesce(p.search_bn, '')), q, 1) desc limit ${limit}`
+        : await sql`
+          select p.id, p.kind, 0::float as similarity
+          from peace.passages p, peace.words(${query}) q
+          where p.kind = any(${kinds}::text[]) and to_tsvector('english', p.search_text) @@ q
+          order by ts_rank(to_tsvector('english', p.search_text), q, 1) desc limit ${limit}`;
     }
-    return json({ matches: await details(ids), notice: NOTICE });
+    return json({ matches: await details(ids), notice: NOTICE, sources: SOURCES });
   } catch (error) {
     console.error("[peace-api]", error instanceof Error ? error.message : error);
     return json({ error: "search unavailable" }, 503);

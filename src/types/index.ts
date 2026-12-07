@@ -8,15 +8,3 @@ export interface Message {
   /** An error shown in place of an answer; it is not sent back as history. */
   readonly failed?: boolean
 }
-
-export interface ChatModel {
-  readonly id: string
-  readonly name: string
-  readonly description: string
-}
-
-export interface ChatState {
-  readonly messages: Message[]
-  readonly isLoading: boolean
-  readonly currentModel: string
-}
