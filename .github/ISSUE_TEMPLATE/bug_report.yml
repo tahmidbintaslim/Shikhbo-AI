@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem in Shikhbo AI.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples only. Do not post student details, API keys, tokens, or unredacted logs or screenshots.
+        Report vulnerabilities privately using the [security policy](https://github.com/tahmidbintaslim/Shikhbo-AI/security/policy).
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using synthetic data
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: App surface, environment, and version or commit

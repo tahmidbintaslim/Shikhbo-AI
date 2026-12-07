@@ -2,11 +2,11 @@
 // checked against each provider's model list on 2026-10-19.
 
 export const DEFAULT_MODELS = {
-  /** OpenRouter, tried second. A free-tier model. */
+  /** OpenRouter, tried after the engine and Groq. A free-tier model. */
   openrouter: "google/gemma-4-31b-it:free",
-  /** Hugging Face Inference Providers, tried last. */
+  /** Hugging Face Inference Providers, tried before AI Gateway. */
   huggingface: "google/gemma-4-26B-A4B-it",
-  /** Groq, tried first. */
+  /** Groq, tried right after the free engine. */
   groq: "openai/gpt-oss-120b",
   /** Vercel AI Gateway, the last resort: paid per token, but needs no key on Vercel. */
   gateway: "google/gemini-2.5-flash",

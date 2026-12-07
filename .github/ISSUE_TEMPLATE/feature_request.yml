@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to Shikhbo AI.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help you do?
+      description: Use a synthetic example without student or account details.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true

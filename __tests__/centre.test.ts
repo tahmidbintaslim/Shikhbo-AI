@@ -132,4 +132,10 @@ describe("PilotRequestSchema", () => {
         expect(PilotRequestSchema.safeParse({ ...ok, centre: "" }).success).toBe(false);
         expect(PilotRequestSchema.safeParse({ ...ok, website: "spam.example" }).success).toBe(false);
     });
+    test("counts digits, not separators, and respects the store's phone limit", () => {
+        expect(PilotRequestSchema.safeParse({ ...ok, phone: "+--- ---" }).success).toBe(false);
+        expect(PilotRequestSchema.safeParse({ ...ok, phone: "123-456" }).success).toBe(false);
+        expect(PilotRequestSchema.safeParse({ ...ok, phone: "123-4567" }).success).toBe(true);
+        expect(PilotRequestSchema.safeParse({ ...ok, phone: `+${"1".repeat(20)}` }).success).toBe(false);
+    });
 });
