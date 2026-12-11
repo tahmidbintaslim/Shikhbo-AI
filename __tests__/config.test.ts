@@ -1,9 +1,22 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { errorText, withoutFailedTurns } from "../src/lib/chat-errors";
-import { configStatus, createOptional, isRestUrl, readServiceConfig } from "../src/lib/config";
+import { cloudflareGateway, configStatus, createOptional, isRestUrl, readServiceConfig } from "../src/lib/config";
 import { allowGatewayAnswer, createRateLimiter } from "../src/lib/rate-limit";
 
 describe("service config", () => {
+    test("Cloudflare AI Gateway routing is opt-in and needs both settings", () => {
+        const base = "https://gateway.ai.cloudflare.com/v1/acct/gw";
+        expect(cloudflareGateway("groq", {})).toEqual({});
+        expect(cloudflareGateway("groq", { CF_AIG_BASE: base })).toEqual({});
+        expect(cloudflareGateway("groq", { CF_AIG_TOKEN: "t" })).toEqual({});
+        expect(cloudflareGateway("groq", { CF_AIG_BASE: "not a url", CF_AIG_TOKEN: "t" })).toEqual({});
+        expect(cloudflareGateway("openrouter", { CF_AIG_BASE: ` ${base}/\n`, CF_AIG_TOKEN: " t " })).toEqual({
+            baseURL: `${base}/openrouter`,
+            headers: { "cf-aig-authorization": "Bearer t" },
+        });
+    });
+
+
     test("no env vars means no chat provider and no retrieval", () => {
         const config = readServiceConfig({});
         expect(config).toEqual({ engine: null, openrouterKey: null, hfKey: null, groqKey: null, gateway: false, store: null, problems: [] });

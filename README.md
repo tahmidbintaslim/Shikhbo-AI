@@ -44,7 +44,7 @@ Env vars (see `.env.example` for a one-line description of each):
 
 - Chat, at least one: `ENGINE_URL` + `ENGINE_SECRET`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `HF_API_KEY`, `AI_GATEWAY_API_KEY` (not needed on Vercel).
 - Store: `SHIKHBO_STORE_URL`, `SHIKHBO_STORE_SECRET`.
-- Optional: `GROQ_MODEL`, `OPENROUTER_MODEL`, `HF_CHAT_MODEL`, `GATEWAY_MODEL`, `GATEWAY_DAILY_LIMIT`, `NEXT_PUBLIC_APP_URL`, `GOOGLE_SITE_VERIFICATION`, `PEACE_API_URL` (eval only).
+- Optional: `GROQ_MODEL`, `OPENROUTER_MODEL`, `HF_CHAT_MODEL`, `GATEWAY_MODEL`, `GATEWAY_DAILY_LIMIT`, `CF_AIG_BASE` + `CF_AIG_TOKEN` (route Groq and OpenRouter through Cloudflare AI Gateway), `NEXT_PUBLIC_APP_URL`, `GOOGLE_SITE_VERIFICATION`, `PEACE_API_URL` (eval only).
 
 Checks, as CI runs them (`.github/workflows/ci.yml`):
 
