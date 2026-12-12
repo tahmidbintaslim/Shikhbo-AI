@@ -23,7 +23,7 @@
     "books:fetch": "node scripts/fetch-books.mjs"
   },
   "dependencies": {
-    "@ai-sdk/groq": "^4.0.88",
+    "@ai-sdk/groq": "^4.0.91",
     "@heroui/accordion": "^2.2.29",
     "@heroui/alert": "^2.2.32",
     "@heroui/autocomplete": "^2.3.34",
@@ -66,18 +66,18 @@
     "@heroui/toast": "^2.0.22",
     "@heroui/tooltip": "^2.2.26",
     "@heroui/user": "^2.2.26",
-    "@huggingface/inference": "^4.13.33",
+    "@huggingface/inference": "^4.14.1",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@react-aria/ssr": "^3.10.1",
     "@react-aria/visually-hidden": "^3.9.1",
-    "ai": "^7.0.183",
+    "ai": "^7.1.0",
     "clsx": "^2.1.1",
     "dotenv": "^18.0.10",
     "framer-motion": "^12.29.0",
     "highlight.js": "^11.12.0",
     "katex": "^0.19.1",
     "lucide-react": "^0.563.0",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -92,7 +92,7 @@
     "zod": "~4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/bun": "^1.4.5",
@@ -100,7 +100,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.2",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"
