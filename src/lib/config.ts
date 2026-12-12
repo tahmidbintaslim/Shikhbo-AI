@@ -49,6 +49,24 @@ export function isRestUrl(raw: string): boolean {
   return url.protocol === "https:" && url.username === "" && url.password === "" && url.hostname !== "";
 }
 
+/**
+ * Options that send one provider's calls through Cloudflare AI Gateway, or
+ * nothing. Opt-in: both CF_AIG_BASE (an https URL ending in the gateway id)
+ * and CF_AIG_TOKEN must be set. The provider key stays the app's own.
+ */
+export function cloudflareGateway(
+  provider: string,
+  env: Env = process.env,
+): { baseURL: string; headers: Record<string, string> } | Record<string, never> {
+  const base = value(env.CF_AIG_BASE);
+  const token = value(env.CF_AIG_TOKEN);
+  if (!base || !token || !isRestUrl(base)) return {};
+  return {
+    baseURL: `${base.replace(/\/+$/, "")}/${provider}`,
+    headers: { "cf-aig-authorization": `Bearer ${token}` },
+  };
+}
+
 export function readServiceConfig(env: Env = process.env): ServiceConfig {
   const storeUrl = value(env.SHIKHBO_STORE_URL);
   const storeSecret = value(env.SHIKHBO_STORE_SECRET);

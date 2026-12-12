@@ -4,7 +4,7 @@ import { createGroq } from "@ai-sdk/groq";
 import { HfInference } from "@huggingface/inference";
 import { generateText } from "ai";
 import { NextResponse } from "next/server";
-import { CHAT_KEY_NAMES, createOptional, readServiceConfig } from "@/lib/config";
+import { CHAT_KEY_NAMES, cloudflareGateway, createOptional, readServiceConfig } from "@/lib/config";
 import { getModelConfig } from "@/lib/models";
 import { engineChat } from "@/lib/engine";
 import { allowGatewayAnswer, createRateLimiter, GATEWAY_DAILY_LIMIT } from "@/lib/rate-limit";
@@ -75,12 +75,12 @@ const hf = hfKey ? createOptional("Hugging Face", "HF_API_KEY", () => new HfInfe
 // C. Chat providers
 const openrouterKey = config.openrouterKey;
 const openrouter = openrouterKey
-    ? createOptional("OpenRouter", "OPENROUTER_API_KEY", () => createOpenRouter({ apiKey: openrouterKey }))
+    ? createOptional("OpenRouter", "OPENROUTER_API_KEY", () => createOpenRouter({ apiKey: openrouterKey, ...cloudflareGateway("openrouter") }))
     : null;
 
 const groqKey = config.groqKey;
 const groq = groqKey
-    ? createOptional("Groq", "GROQ_API_KEY", () => createGroq({ apiKey: groqKey }))
+    ? createOptional("Groq", "GROQ_API_KEY", () => createGroq({ apiKey: groqKey, ...cloudflareGateway("groq") }))
     : null;
 
 const CHAT_CONFIGURED = Boolean(config.engine || openrouter || hf || groq || config.gateway);
