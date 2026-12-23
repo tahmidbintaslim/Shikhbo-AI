@@ -66,4 +66,22 @@ The Figma file holds the tokens and core components of the two design systems:
 1. **Shikhbo and Bongo:** one stylesheet with two looks. The source of truth is `Shikhbo-AI/src/app/globals.css`.
 2. **Ramadan Planner and Peace AI:** shared v4 tokens with Light and Night modes. The source of truth is `ramadan-planner/src/styles/globals.css` and `Peace-AI/lib/theme.dart`.
 
-Figma file: https://www.figma.com/design/caUMWSzUhFC7ichVC71qab. The file is created, but the tokens and components are not built in it yet. Until they are, the CSS and Dart files above are the reference.
+Figma file: https://www.figma.com/design/caUMWSzUhFC7ichVC71qab
+
+- **Variables:**
+  - `Shikhbo · Bongo`: modes Shikhbo and Bongo, 17 colors.
+  - `Ramadan · Peace`: modes Light and Night, 13 colors.
+  - `Radius`: 9 values.
+  - Each variable has its CSS name as code syntax.
+- **Text styles:** 11 styles in DM Sans, Instrument Sans, Hind Siliguri, Anek Bangla and Amiri.
+- **Foundations page:** swatches for every mode, bound to the variables, plus a type specimen.
+- **Components page:**
+  - Button: Primary, Secondary and Soft, each with Default and Disabled states, and a Label property.
+  - Chip: five tones.
+  - Card.
+  - A preview in Bongo mode.
+- **Not built yet:**
+  - Ramadan/Peace components.
+  - Full screens.
+  - Code Connect mappings.
+- The CSS and Dart files above stay the source of truth. Update Figma when they change.
