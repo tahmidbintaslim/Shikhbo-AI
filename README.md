@@ -1,6 +1,6 @@
 # Shikhbo AI
 
-A homework tutor for Bangladeshi children in Classes 1 to 5, in Bangla and English medium. It explains answers step by step from the child's own NCTB textbook.
+A homework tutor for Bangladeshi children, in Bangla and English medium, planned for Classes 1 to 5. Today it covers Class 1: it explains answers step by step from the child's own NCTB textbook, and the class picker offers Class 1 only.
 
 [![CI](https://github.com/tahmidbintaslim/Shikhbo-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/Shikhbo-AI/actions/workflows/ci.yml)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
