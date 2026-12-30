@@ -148,8 +148,9 @@ Deno.serve(async (req) => {
     let ids;
     try {
       const [q] = await embed([asked]);
-      ids = (await sql`select id, kind, similarity from peace.search_texts(${vec(q)}::extensions.halfvec, ${words}::text[], ${kinds}::text[], ${limit})`)
-        .filter((m: { similarity: number }) => m.similarity >= MIN_SCORE);
+      ids = await sql`select id, kind, similarity from peace.search_texts(${vec(q)}::extensions.halfvec, ${words}::text[], ${kinds}::text[], ${limit})`;
+      // Judged on the closest text: a right one found by its words can score a little lower.
+      if (!ids.some((m: { similarity: number }) => m.similarity >= MIN_SCORE)) ids = [];
     } catch (err) {
       // The free model quota can run out for the day: fall back to shared-word
       // search so the API keeps answering.
