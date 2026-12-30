@@ -11,7 +11,7 @@
 // Embeddings come from the bangla-ai-engine Cloudflare Worker (bge-m3).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";
-import { expand, terms } from "./terms.ts";
+import { allFound, expand, terms } from "./terms.ts";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 });
 
@@ -150,7 +150,12 @@ Deno.serve(async (req) => {
       const [q] = await embed([asked]);
       ids = await sql`select id, kind, similarity from peace.search_texts(${vec(q)}::extensions.halfvec, ${words}::text[], ${kinds}::text[], ${limit})`;
       // Judged on the closest text: a right one found by its words can score a little lower.
-      if (!ids.some((m: { similarity: number }) => m.similarity >= MIN_SCORE)) ids = [];
+      // One word alone ("তালাক") also scores lower, so texts holding every word asked for count too.
+      if (!ids.some((m: { similarity: number }) => m.similarity >= MIN_SCORE)) {
+        const found = await details(ids);
+        const texts = found.map((m) => `${m.bengali ?? ""} ${m.english ?? ""}`);
+        return json({ matches: allFound(query, texts) ? found : [], notice: NOTICE, sources: SOURCES });
+      }
     } catch (err) {
       // The free model quota can run out for the day: fall back to shared-word
       // search so the API keeps answering.
