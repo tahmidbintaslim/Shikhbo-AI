@@ -13,8 +13,7 @@ describe("peace search words", () => {
   test("drops filler words and endings, in composed or decomposed letters", () => {
     expect(terms("ধৈর্যের পুরস্কার কী?")).toEqual(["ধৈর্য", "পুরস্কা"]);
     const both = ["দয়া".normalize("NFC"), "দ\u09dfা"];
-    expect(terms(both[0])).toEqual(both);
-    expect(terms(both[1])).toEqual(both);
+    for (const form of both) expect(terms(form)).toEqual(both);
     expect(terms("What does he say about neighbours?")).toEqual(["he", "neighbour"]);
   });
   test("only letters reach the database pattern", () => {
