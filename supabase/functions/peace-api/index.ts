@@ -18,9 +18,9 @@ const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 
 const PER_MINUTE = 20; // per address
 const PER_DAY = 5000; // whole site, keeps the free model quota for everyone
 const MAX_QUERY = 500;
-// Unrelated questions ("pizza recipe") score 0.40-0.48; real ones, Bangla included, 0.50+.
+// Best scores: unrelated questions ("pizza recipe") mostly 0.38-0.49, real ones nearly all 0.53+.
 // shortcut: one fixed cut-off for both languages, revisit with more eval questions.
-const MIN_SCORE = 0.45;
+const MIN_SCORE = 0.5;
 
 const COLLECTIONS: Record<string, string> = {
   bukhari: "Sahih al-Bukhari",
