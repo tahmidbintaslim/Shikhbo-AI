@@ -5,7 +5,7 @@
 const ALSO: Record<string, string> = {
   "গীবত": "পশ্চাতে নিন্দা পরনিন্দা", "পরনিন্দা": "পশ্চাতে নিন্দা",
   "অজু": "ওযু নামাযের জন্যে মুখমন্ডল ও হাত ধৌত কর", "ওজু": "ওযু নামাযের জন্যে মুখমন্ডল ও হাত ধৌত কর",
-  "রোজা": "রোযা সিয়াম", "নামাজ": "নামায সালাত", "রমজান": "রমযান", "হজ": "হজ্ব হজ্জ্ব",
+  "রোজা": "রোযা সিয়াম fasting", "নামাজ": "নামায সালাত", "রমজান": "রমযান", "হজ": "হজ্ব হজ্জ্ব",
   "জান্নাত": "বেহেশত উদ্যান নহর", "জাহান্নাম": "দোযখ আগুন", "কিয়ামত": "কেয়ামত",
   "অপচয়": "অপব্যয়", "গরিব": "মিসকীন অভাবগ্রস্ত দরিদ্র", "রিজিক": "রিযিক জীবিকা",
   "পর্দা": "চাদর ওড়না দৃষ্টি নত রাখা", "আত্মহত্যা": "নিজেদের কাউকে হত্যা করো না",
@@ -13,6 +13,8 @@ const ALSO: Record<string, string> = {
   "কোরবানি": "কোরবানী", "কুরবানি": "কোরবানী", "ধৈর্য": "সবর", "ভালোবাসা": "সম্প্রীতি দয়া",
   "চুরি": "চোর হাত কেটে দাও", "দুশ্চিন্তা": "চিন্তিত দুঃখ অন্তর শান্তি", "টেনশন": "চিন্তিত দুঃখ অন্তর শান্তি",
   "মিথ্যা": "মিথ্যাবাদী মিথ্যা কথা", "ন্যায়বিচার": "ন্যায়পরায়ণতা সুবিচার", "ইনসাফ": "সুবিচার",
+  "জিহাদ": "জেহাদ", "ফরজ": "ফরয", "জাকাত": "যাকাত", "আখিরাত": "আখেরাত", "কাফির": "কাফের", "মুনাফিক": "মুনাফেক মোনাফেক",
+  "এতিম": "এতীম", "শিরক": "শরীক শেরেক", "ইমান": "ঈমান", "রাসুল": "রসূল", "তাওবা": "তওবা", "তাকওয়া": "পরহেযগার ভয়",
   "জিনা": "ব্যভিচার যিনা", "ঘুষ": "উৎকোচ অন্যায়ভাবে সম্পদ ভোগ", "অহংকার": "গর্বভরে দাম্ভিক",
   "দান": "সদকা ব্যয়", "দোয়া": "প্রার্থনা দুআ", "রাগ": "ক্রোধ", "সালাম": "অভিবাদন", "আজাব": "আযাব শাস্তি",
   "wudu": "ablution wash your faces and hands for prayer", "ablution": "wash your faces and hands for prayer",
@@ -47,11 +49,22 @@ export function expand(query: string): string {
   return also.length ? `${query} (${also.join(", ")})` : query;
 }
 
-// The sources write ড় ঢ় য় sometimes as one character, sometimes as two: look for both.
-const joined = (w: string) => w.replace(/\u09a1\u09bc/g, "\u09dc").replace(/\u09a2\u09bc/g, "\u09dd").replace(/\u09af\u09bc/g, "\u09df");
+// The sources write ড় ঢ় য় and ো ৌ sometimes as one character, sometimes as two: look for both.
+const spellings = (w: string) => {
+  const joined = w.replace(/\u09a1\u09bc/g, "\u09dc").replace(/\u09a2\u09bc/g, "\u09dd").replace(/\u09af\u09bc/g, "\u09df");
+  return [w, joined].flatMap((v) => [v, v.replace(/\u09cb/g, "\u09c7\u09be").replace(/\u09cc/g, "\u09c7\u09d7")]);
+};
 
 /** Word beginnings to look for in the texts, lower case. */
 export function terms(expanded: string): string[] {
   const words = expanded.normalize("NFC").toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? [];
-  return [...new Set(words.filter((w) => w.length > 1 && !FILLER.has(w)).map(stem).flatMap((w) => [w, joined(w)]))].slice(0, 60);
+  return [...new Set(words.filter((w) => w.length > 1 && !FILLER.has(w)).map(stem).flatMap(spellings))].slice(0, 60);
+}
+
+/** Whether every word asked for, or its everyday equivalent, is in one of the texts. */
+export function allFound(query: string, texts: string[]): boolean {
+  const found = texts.map((t) => t.toLowerCase());
+  const words = (query.normalize("NFC").match(/[\p{L}\p{M}]+/gu) ?? []).filter((w) => terms(w).length);
+  return words.length > 0 && words.every((word) =>
+    terms(expand(word)).some((w) => found.some((t) => new RegExp(`(?<![\\p{L}\\p{M}])${w}`, "u").test(t))));
 }
