@@ -52,8 +52,8 @@ const CORS = {
   "access-control-allow-methods": "POST, OPTIONS",
   "access-control-allow-headers": "content-type",
 };
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...CORS } });
+const json = (body: unknown, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...CORS, ...extra } });
 
 let engine: { url: string; secret: string } | null = null;
 let neon: ReturnType<typeof postgres> | null = null;
@@ -159,6 +159,7 @@ Deno.serve(async (req) => {
     if (!kinds.length) return json({ error: "kinds must be quran and/or hadith" }, 400);
     const limit = Number.isInteger(body.limit) ? Math.min(Math.max(body.limit as number, 1), 10) : 5;
 
+    const at = [performance.now()];
     const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
     if (!(await allowed(`peace:ip:${await hashed(ip)}`, PER_MINUTE, 60))) return json({ error: "rate_limited" }, 429);
     if (!(await allowed("peace:daily", PER_DAY, 86_400))) return json({ error: "daily_limit" }, 429);
@@ -166,6 +167,9 @@ Deno.serve(async (req) => {
     const asked = expand(query);
     const words = terms(asked);
     await connect();
+    // Connect to Neon, and wake it if it sleeps, while the embedding is made. A failure shows up in find().
+    if (neon) neon`select 1`.catch(() => {});
+    at.push(performance.now());
     let vector: string | null = null;
     try {
       vector = vec((await embed([asked]))[0]);
@@ -174,18 +178,21 @@ Deno.serve(async (req) => {
       // search so the API keeps answering.
       console.warn("[peace-api] embedding unavailable, word search only:", err instanceof Error ? err.message : err);
     }
+    at.push(performance.now());
     let matches = await find((db) =>
       vector
         ? db`peace.search_texts(${vector}::extensions.halfvec, ${words}::text[], ${kinds}::text[], ${limit})`
         : db`(select id, kind, 0::float as similarity from peace.search_words(${words}::text[], ${kinds}::text[], ${limit})) w`
     );
+    at.push(performance.now());
     // Judged on the closest text: a right one found by its words can score a little lower.
     // One word alone ("তালাক") also scores lower, so texts holding every word asked for count too.
     if (vector && !matches.some((m) => m.score >= MIN_SCORE)) {
       const texts = matches.map((m) => `${m.bengali ?? ""} ${m.english ?? ""}`);
       if (!allFound(query, texts)) matches = [];
     }
-    return json({ matches, notice: NOTICE, sources: SOURCES });
+    const timing = ["limits", "embed", "search"].map((step, i) => `${step};dur=${Math.round(at[i + 1] - at[i])}`);
+    return json({ matches, notice: NOTICE, sources: SOURCES }, 200, { "server-timing": timing.join(", ") });
   } catch (error) {
     console.error("[peace-api]", error instanceof Error ? error.message : error);
     return json({ error: "search unavailable" }, 503);
