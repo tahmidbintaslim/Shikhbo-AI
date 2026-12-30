@@ -1,7 +1,7 @@
 // Loads the English and Bengali Quran translations from Tanzil into
 // public.quran_ayahs (Ramadan Planner's table) and refreshes Peace AI's
-// search rows for them. Run it after changing QURAN_SOURCES; then call
-// peace-api's reindex op until nothing remains, to embed the new text.
+// old search rows (peace.passages). Run it after changing QURAN_SOURCES. Peace AI
+// shows the new text at once but searches peace.texts, which must be rebuilt separately.
 //
 //   POST {} with header x-engine-secret -> { english: n, bengali: n, passages: n }
 //
@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       }
       out[column === "text_english" ? "english" : "bengali"] = n;
     }
-    // Peace search: new text, and no embedding until peace-api's reindex op runs.
+    // The old search rows: new text, and no embedding.
     const p = await sql`
       update peace.passages p set
         search_text = coalesce(a.text_english, '') || ' (Quran, ' || coalesce(s.name_english, '') || ')',
