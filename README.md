@@ -18,6 +18,7 @@ The same app hosts the **Bongo AI** coaching-centre pilot at `/c/<slug>`: a cent
 - **Supabase** (`supabase/`): Postgres with pgvector, schema in `supabase/migrations/`, and three Edge Functions:
   - `shikhbo-api`: the app's only way into storage. Textbook search, answer cache, rate limit, coaching centres, pilot requests.
   - `peace-api`: Peace AI's public Quran and hadith search.
+    Its texts are on Neon (`neon/peace.sql`), with a fallback copy in Supabase.
   - `textbook-ingest`: loads OCR'd textbook pages and embeds them.
 
   Search ranks pages by meaning (bge-m3) and by shared words together. When the engine's free embedding quota runs out, it keeps going on shared words alone.
