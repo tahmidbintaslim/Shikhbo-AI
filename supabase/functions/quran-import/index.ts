@@ -1,9 +1,9 @@
 // Loads the English and Bengali Quran translations from Tanzil into
-// public.quran_ayahs (Ramadan Planner's table) and refreshes Peace AI's
-// old search rows (peace.passages). Run it after changing QURAN_SOURCES. Peace AI
-// shows the new text at once but searches peace.texts, which must be rebuilt separately.
+// public.quran_ayahs (Ramadan Planner's table). Run it after changing QURAN_SOURCES.
+// Peace AI reads its own copies (peace.texts here, and neon/peace.sql on Neon),
+// which must be rebuilt separately.
 //
-//   POST {} with header x-engine-secret -> { english: n, bengali: n, passages: n }
+//   POST {} with header x-engine-secret -> { english: n, bengali: n }
 //
 // Tanzil's translations are for non-commercial use with credit
 // (https://tanzil.net/trans/); Peace AI and Ramadan Planner are free.
@@ -61,14 +61,6 @@ Deno.serve(async (req) => {
       }
       out[column === "text_english" ? "english" : "bengali"] = n;
     }
-    // The old search rows: new text, and no embedding.
-    const p = await sql`
-      update peace.passages p set
-        search_text = coalesce(a.text_english, '') || ' (Quran, ' || coalesce(s.name_english, '') || ')',
-        search_bn = a.text_bengali, embedding = null
-      from public.quran_ayahs a join public.quran_surahs s on s.surah_no = a.surah_no
-      where p.kind = 'quran' and p.id = 'q:' || a.surah_no || ':' || a.ayah_no`;
-    out.passages = p.count;
     return json(out);
   } catch (error) {
     console.error("[quran-import]", error instanceof Error ? error.message : error);
